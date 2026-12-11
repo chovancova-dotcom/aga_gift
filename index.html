@@ -33,7 +33,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hbg{position:absolute;inset:0;background:
   radial-gradient(90% 55% at 50% 62%,#7a2238aa 0%,#0000 70%),
   linear-gradient(180deg,#1e091099 0%,#0000 30%,#0000 70%,#1e0910 100%),
-  url("img/hero.jpg") center/cover no-repeat,
+  url("hero.jpg") center/cover no-repeat,
   radial-gradient(120% 80% at 50% 60%,#5a1729 0%,#2a0d17 55%,var(--night) 100%)}
 #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .motion{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:5;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;
@@ -326,7 +326,7 @@ footer{text-align:center;color:var(--soft);font-size:13.5px;margin-top:22px;padd
             <circle cx="260" cy="228" r="19" fill="#f18ea3"/>
             <path d="M430 210 H520 L510 330 C508 352 494 362 476 362 C458 362 444 352 442 330Z" fill="#f2a4a8" stroke="#fff" stroke-width="3"/>
           </svg>
-          <img src="img/wine.jpg" alt="" loading="lazy"><span class="glare"></span>
+          <img src="wine.jpg" alt="" loading="lazy"><span class="glare"></span>
           <figcaption><p class="kicker hand">Gift 1 · lifetime feature</p><h3 id="w-t">Unlimited <i>wine</i></h3></figcaption>
         </figure>
         <div class="inner">
@@ -348,7 +348,7 @@ footer{text-align:center;color:var(--soft);font-size:13.5px;margin-top:22px;padd
         <span class="label"><span class="em" aria-hidden="true">📚</span><span><b>Gift 2</b><br>tap to unwrap</span></span>
       </button>
       <div class="gbody" inert>
-        <figure class="ph"><div class="fb fb-books"></div><img src="img/books.jpg" alt="" loading="lazy"><span class="glare"></span>
+        <figure class="ph"><div class="fb fb-books"></div><img src="books.jpg" alt="" loading="lazy"><span class="glare"></span>
           <figcaption><p class="kicker hand">Gift 2 · groomed backlog</p><h3 id="b-t">The reading <i>backlog</i></h3></figcaption></figure>
         <div class="inner">
           <div class="shead"><p id="booksIntro"></p>
@@ -367,7 +367,7 @@ footer{text-align:center;color:var(--soft);font-size:13.5px;margin-top:22px;padd
         <span class="label"><span class="em" aria-hidden="true">🎄</span><span><b>Gift 3</b><br>tap to unwrap</span></span>
       </button>
       <div class="gbody" inert>
-        <figure class="ph"><div class="fb fb-films"></div><img src="img/films.jpg" alt="" loading="lazy"><span class="glare"></span>
+        <figure class="ph"><div class="fb fb-films"></div><img src="films.jpg" alt="" loading="lazy"><span class="glare"></span>
           <figcaption><p class="kicker hand">Gift 3 · holiday roadmap</p><h3 id="f-t">The Christmas <i>watchlist</i></h3></figcaption></figure>
         <div class="inner">
           <div class="shead"><p id="filmsIntro"></p>
@@ -456,8 +456,8 @@ let saved = {};
 try { saved = JSON.parse(localStorage.getItem("aga-gift-ticks") || "{}"); } catch (e) {}
 const tick = (key, label) => { const on = !!saved[key];
   return `<button type="button" class="tick" data-k="${esc(key)}" data-l="${label}" aria-pressed="${on}">${on ? "✓ " + label : "Mark as " + label.toLowerCase()}</button>`; };
-$("books").innerHTML = GIFT.books.map((b, i) => `<li class="book"><div class="cv" style="background-color:${esc(b.color)};--img:url('img/b${i + 1}.jpg')"><div><h4>${esc(b.title)}</h4><div class="orn"></div></div><div class="au">${esc(b.by)}</div></div><p class="why">${esc(b.why)}</p>${tick("b:" + b.title, "Read")}</li>`).join("");
-$("films").innerHTML = GIFT.films.map((f, i) => `<li class="ticket"><div class="stb" style="background:${esc(f.color)}"><span>ADMIT ONE</span></div><div class="tb"><div class="still" style="--img:url('img/f${i + 1}.jpg')"></div><h4>${esc(f.title)}</h4><div class="yr">${esc(f.by)}</div><p class="why">${esc(f.why)}</p>${tick("f:" + f.title, "Watched")}</div></li>`).join("");
+$("books").innerHTML = GIFT.books.map((b, i) => `<li class="book"><div class="cv" style="background-color:${esc(b.color)};--img:url('b${i + 1}.jpg')"><div><h4>${esc(b.title)}</h4><div class="orn"></div></div><div class="au">${esc(b.by)}</div></div><p class="why">${esc(b.why)}</p>${tick("b:" + b.title, "Read")}</li>`).join("");
+$("films").innerHTML = GIFT.films.map((f, i) => `<li class="ticket"><div class="stb" style="background:${esc(f.color)}"><span>ADMIT ONE</span></div><div class="tb"><div class="still" style="--img:url('f${i + 1}.jpg')"></div><h4>${esc(f.title)}</h4><div class="yr">${esc(f.by)}</div><p class="why">${esc(f.why)}</p>${tick("f:" + f.title, "Watched")}</div></li>`).join("");
 document.addEventListener("click", e => {
   const t = e.target.closest(".tick");
   if (t) { const on = t.getAttribute("aria-pressed") !== "true", l = t.dataset.l; saved[t.dataset.k] = on;
